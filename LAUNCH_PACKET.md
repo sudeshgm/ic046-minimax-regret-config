@@ -7,4 +7,4 @@
 **GO:** >= 30% cut vs the best same-objective baseline AND >= 3x the 100-seed SE. **KILL:** cut < 10% or inside noise, with headroom passed. Bars recalibrated from a baselines-only noise pilot before freeze.
 **Data:** 169 KB public zip, SHA-256 recorded; licence not stated, so raw files are not committed.
 **Compute:** CPU only, minutes; no GPU; no cost.
-**Status:** draft pre-registration (open item E remains), replay code and unit tests on `cpu-agent`; no pilot and no study run.
+**Status:** pre-registration frozen as `PREREG.md` on `cpu-agent` (30 Nov 2026; hash in `PREREG.githash`). Open item E is closed from the baselines-only noise pilot. Study (headroom gate, then the section 9–10 comparison) had not been run at freeze.
