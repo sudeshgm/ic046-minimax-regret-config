@@ -1,0 +1,64 @@
+{
+ "dataset": "sat2023",
+ "per_u_best_fixed_solver": [
+  {
+   "utility": "step_100",
+   "best_solver_index": 13,
+   "max_over_U_regret": 0.03500000000000003
+  },
+  {
+   "utility": "step_300",
+   "best_solver_index": 13,
+   "max_over_U_regret": 0.03500000000000003
+  },
+  {
+   "utility": "step_1000",
+   "best_solver_index": 27,
+   "max_over_U_regret": 0.12108563054885937
+  },
+  {
+   "utility": "step_3000",
+   "best_solver_index": 27,
+   "max_over_U_regret": 0.12108563054885937
+  },
+  {
+   "utility": "step_5000",
+   "best_solver_index": 27,
+   "max_over_U_regret": 0.12108563054885937
+  },
+  {
+   "utility": "tll_30",
+   "best_solver_index": 14,
+   "max_over_U_regret": 0.050000000000000044
+  },
+  {
+   "utility": "tll_100",
+   "best_solver_index": 14,
+   "max_over_U_regret": 0.050000000000000044
+  },
+  {
+   "utility": "tll_300",
+   "best_solver_index": 14,
+   "max_over_U_regret": 0.050000000000000044
+  },
+  {
+   "utility": "tll_1000",
+   "best_solver_index": 27,
+   "max_over_U_regret": 0.12108563054885937
+  },
+  {
+   "utility": "tll_3000",
+   "best_solver_index": 27,
+   "max_over_U_regret": 0.12108563054885937
+  }
+ ],
+ "lowest_max_over_U_regret_among_per_u_best": 0.03500000000000003,
+ "full_data_minimax_solver_index": 13,
+ "full_data_minimax_max_over_U_regret": 0.03500000000000003,
+ "h": 0.0,
+ "noise_threshold": 0.0154,
+ "h_within_noise": true,
+ "headroom_gate": "low headroom (INCONCLUSIVE; arm comparison exploratory)",
+ "rule": "h = (lowest max-over-U regret among the per-u best fixed single-utility solvers) - (max-over-U regret of the full-data minimax-regret solver), all on the held-out matrix; within noise iff h < 0.0154 ([CLOSED-E])",
+ "code_commit": "9749b4eb88622c7b5f902b2dd729d668873aee0d"
+}
