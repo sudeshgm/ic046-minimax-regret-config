@@ -1,0 +1,43 @@
+{
+ "pytest": "138 passed in 9.61s",
+ "pytest_returncode": 0,
+ "zip_sha256": "97083bfa320cb980d6943e6d1ae7ae4cd951ea8de5dc38b2598df84a4e3a2bb6",
+ "zip_sha256_ok": true,
+ "rows": 400,
+ "solver_columns": 42,
+ "shape_ok": true,
+ "missing_cells": 0,
+ "n_stored_10000": 6946,
+ "max_below_10000": 4999.81,
+ "no_value_in_[5000,10000)": true,
+ "stored_10000_censored_by_sampler": true,
+ "stored_10000_utility_zero": true,
+ "train_heldout_shapes": [
+  [
+   200,
+   42
+  ],
+  [
+   200,
+   42
+  ]
+ ],
+ "mu_s": 2617.4310278813095,
+ "primary_budget_s": 8794568.2536812,
+ "cpu_grid_s": [
+  1099321.03171015,
+  2198642.0634203,
+  4397284.1268406,
+  8794568.2536812,
+  17589136.5073624,
+  35178273.0147248
+ ],
+ "mu_expected": 2617.4310278813095,
+ "primary_expected": 8794568.2536812,
+ "mu_ok": true,
+ "primary_ok": true,
+ "grid_rule_ok": true,
+ "section8_pass": true,
+ "code_commit": "b7f1df668d95a7a3129f9f39d8cfbd9d24f9bef4",
+ "wall_seconds": 10.21252155303955
+}
