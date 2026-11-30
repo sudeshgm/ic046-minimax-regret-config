@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.csv
+*.zip
+data/
+data_inspect/
+outputs/
+.pytest_cache/
