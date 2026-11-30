@@ -74,14 +74,15 @@ def _run(st: BoundState, sp: ReplaySampler, i: int, k: float) -> bool:
 
 
 SAMPLE_TIEBREAKS = ("index", "nmin")
+DEFAULT_SAMPLE_TIEBREAK = "nmin"   # fewest samples, then lowest index
 
 
-def _mm_quantities(st: BoundState, sample_tiebreak: str = "index"):
+def _mm_quantities(st: BoundState, sample_tiebreak: str = DEFAULT_SAMPLE_TIEBREAK):
     """istar, cstar, jstar, challenger s and its defining utility c_s ([CLOSED-A]).
 
     sample_tiebreak only affects who is sampled (jstar, s), never istar:
-      "index" (as written): remaining ties -> lowest index;
-      "nmin": remaining ties -> fewest samples st.n, then lowest index.
+      "nmin" (default): remaining ties -> fewest samples st.n, then lowest index;
+      "index" (earlier drafted alternative): remaining ties -> lowest index.
     For jstar, candidates j != istar are preferred among the tied max Ub in both rules.
     """
     if sample_tiebreak not in SAMPLE_TIEBREAKS:
@@ -185,7 +186,7 @@ def run_b2(runtimes, seed: int, budget: float, family: Sequence[Utility] | None 
 
 # --------------------------------------------------------------------------- B3
 def run_b3(runtimes, seed: int, budget: float, family: Sequence[Utility] | None = None, delta: float = DELTA,
-           budget_unit: str = "cpu_seconds", checkpoints=(), sample_tiebreak: str = "index") -> ArmResult:
+           budget_unit: str = "cpu_seconds", checkpoints=(), sample_tiebreak: str = DEFAULT_SAMPLE_TIEBREAK) -> ArmResult:
     _, sp, st = _new(runtimes, seed, budget, family, delta, budget_unit=budget_unit, checkpoints=checkpoints)
     snaps: dict = {}
     _attach(sp, snaps, lambda: _mm_quantities(st)[0])
@@ -211,7 +212,7 @@ def run_m(
     record_trace: bool = False,
     budget_unit: str = "cpu_seconds",
     checkpoints=(),
-    sample_tiebreak: str = "index",
+    sample_tiebreak: str = DEFAULT_SAMPLE_TIEBREAK,
 ) -> ArmResult:
     _, sp, st = _new(runtimes, seed, budget, family, delta, budget_unit=budget_unit, checkpoints=checkpoints)
     snaps: dict = {}

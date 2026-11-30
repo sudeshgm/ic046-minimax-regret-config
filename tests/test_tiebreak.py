@@ -1,3 +1,4 @@
+import inspect
 import json
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from ic046.utilities import default_family
 
 FAM = default_family()
 OLD_PILOT = Path(__file__).resolve().parents[1] / "pilot" / "noise_pilot_b1b2b3.json"
+NMIN_PILOT = Path(__file__).resolve().parents[1] / "pilot" / "noise_pilot_b1b2b3_nmin.json"
 
 
 def _reference_mm(st):
@@ -44,14 +46,31 @@ def _reference_b3(runtimes, seed, B):
 
 
 @pytest.mark.parametrize("seed", [0, 1, 2])
-def test_default_b3_reproduces_as_written(toy_matrix, seed):
+def test_default_b3_is_nmin_and_index_reproduces_as_written(toy_matrix, seed):
     for B in (20000.0, 200000.0):
         ch, n, cpu, counts = _reference_b3(toy_matrix, seed, B)
-        res = arms.run_b3(toy_matrix, seed, B)
-        assert (res.choice, res.n_runs, res.cpu_seconds) == (ch, n, cpu)
-        assert np.array_equal(res.counts, counts)
-        res2 = arms.run_b3(toy_matrix, seed, B, sample_tiebreak="index")
-        assert (res2.choice, res2.n_runs, res2.cpu_seconds) == (ch, n, cpu)
+        idx = arms.run_b3(toy_matrix, seed, B, sample_tiebreak="index")
+        assert (idx.choice, idx.n_runs, idx.cpu_seconds) == (ch, n, cpu)
+        assert np.array_equal(idx.counts, counts)
+        dflt = arms.run_b3(toy_matrix, seed, B)
+        nmin = arms.run_b3(toy_matrix, seed, B, sample_tiebreak="nmin")
+        assert (dflt.choice, dflt.n_runs, dflt.cpu_seconds) == (nmin.choice, nmin.n_runs, nmin.cpu_seconds)
+        assert np.array_equal(dflt.counts, nmin.counts)
+
+
+def test_defaults_are_nmin(toy_matrix):
+    assert arms.DEFAULT_SAMPLE_TIEBREAK == "nmin"
+    for f in (arms._mm_quantities, arms.run_b3, arms.run_m):
+        assert inspect.signature(f).parameters["sample_tiebreak"].default == "nmin"
+    st = _tied_state(toy_matrix)
+    assert arms._mm_quantities(st) == arms._mm_quantities(st, "nmin")
+    # Toy-matrix call of M: default equals explicit nmin.
+    d = arms.run_m(toy_matrix, 0, 300, budget_unit="runs")
+    n = arms.run_m(toy_matrix, 0, 300, budget_unit="runs", sample_tiebreak="nmin")
+    x = arms.run_m(toy_matrix, 0, 300, budget_unit="runs", sample_tiebreak="index")
+    assert (d.choice, d.n_runs, d.cpu_seconds, d.epsilon) == (n.choice, n.n_runs, n.cpu_seconds, n.epsilon)
+    assert np.array_equal(d.state.n, n.state.n)
+    assert x.n_runs == 300
 
 
 def _tied_state(toy_matrix):
@@ -94,13 +113,31 @@ def test_unknown_tiebreak_rejected(toy_matrix):
         arms.run_b3(toy_matrix, 0, 1000.0, sample_tiebreak="random")
 
 
-def test_default_b3_matches_recorded_pilot_on_real_data(real_matrices):
-    if not OLD_PILOT.exists():
-        pytest.skip("as-written pilot output not present")
-    train, held, _ = real_matrices
-    rec = json.loads(OLD_PILOT.read_text())["records"]
+def _check_against_pilot(train, path, **kw):
+    rec = json.loads(path.read_text())["records"]
     grid = budget.cpu_grid(budget.mean_capped_runtime(train))
-    res = arms.run_b3(train, 0, grid[1], checkpoints=grid[:1])
+    res = arms.run_b3(train, 0, grid[1], checkpoints=grid[:1], **kw)
     for b in grid[:2]:
         r = next(x for x in rec if x["arm"] == "B3" and x["seed"] == 0 and x["budget"] == float(b))
         assert res.snapshots[float(b)] == (r["choice"], r["n_runs"], r["cpu_seconds"])
+
+
+def test_b3_matches_recorded_pilots_on_real_data(real_matrices):
+    if not (OLD_PILOT.exists() and NMIN_PILOT.exists()):
+        pytest.skip("recorded pilot outputs not present")
+    train, _, _ = real_matrices
+    _check_against_pilot(train, OLD_PILOT, sample_tiebreak="index")
+    _check_against_pilot(train, NMIN_PILOT)
+    _check_against_pilot(train, NMIN_PILOT, sample_tiebreak="nmin")
+
+
+def test_noise_pilot_refuses_recorded_outputs(tmp_path):
+    import subprocess, sys
+    repo = Path(__file__).resolve().parents[1]
+    for target in ("pilot/noise_pilot_b1b2b3.json", "pilot/NOISE_PILOT.md", "pilot/../pilot/noise_pilot_b1b2b3.json"):
+        p = repo / target
+        before = p.read_bytes() if p.exists() else None
+        r = subprocess.run([sys.executable, str(repo / "tools" / "noise_pilot.py"), "--out", str(p)],
+                           capture_output=True, text=True, cwd=repo)
+        assert r.returncode != 0
+        assert (p.read_bytes() if p.exists() else None) == before

@@ -9,9 +9,11 @@ budgets. The sampler fires a checkpoint exactly where the arm would stop under t
 budget, so each snapshot equals an independent run with that budget (tested in
 tests/test_budget.py; re-checked here on the real train matrix for a subset).
 
---sample-tiebreak selects B3's sampling tie-break ("index": as written, lowest
-index; "nmin": fewest samples, then lowest index). It changes only who B3 samples;
-B1 and B2 are unaffected. The default output path is the as-written pilot.
+--sample-tiebreak selects B3's sampling tie-break ("nmin", default: fewest
+samples, then lowest index; "index": the earlier lowest-index alternative). It
+changes only who B3 samples; B1 and B2 are unaffected. The recorded lowest-index
+pilot outputs (pilot/noise_pilot_b1b2b3.json, pilot/NOISE_PILOT.md) are never
+written: the script refuses an --out that resolves to either path.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ sys.path.insert(0, str(REPO))
 from ic046 import arms, budget, data, evaluate  # noqa: E402
 
 ARMS = ("B1", "B2", "B3")
+PROTECTED_OUTPUTS = (REPO / "pilot" / "noise_pilot_b1b2b3.json", REPO / "pilot" / "NOISE_PILOT.md")
 PAIRS = (("B1", "B2"), ("B1", "B3"), ("B2", "B3"))
 
 
@@ -87,11 +90,15 @@ def summarise(records, grid, seeds):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, default=REPO / "pilot" / "noise_pilot_b1b2b3.json")
+    p.add_argument("--out", type=Path, default=REPO / "pilot" / "noise_pilot_b1b2b3_nmin.json")
     p.add_argument("--workers", type=int, default=8)
-    p.add_argument("--sample-tiebreak", choices=arms.SAMPLE_TIEBREAKS, default="index",
+    p.add_argument("--sample-tiebreak", choices=arms.SAMPLE_TIEBREAKS, default=arms.DEFAULT_SAMPLE_TIEBREAK,
                    help="B3 sampling tie-break (only who is sampled; B1, B2 unaffected)")
     a = p.parse_args()
+    out = a.out.resolve()
+    if any(out == q.resolve() for q in PROTECTED_OUTPUTS):
+        print(f"refusing to write {out}: recorded pilot output", file=sys.stderr)
+        return 2
     seeds = list(range(100))
     train, _, _ = data.load_matrices()
     mu = budget.mean_capped_runtime(train)
@@ -114,7 +121,7 @@ def main():
                                      "n_sampled_of_42": int((cnt > 0).sum()),
                                      "top_counts": [int(x) for x in sorted(cnt, reverse=True)[:5]]}
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    out = {
+    result = {
         "description": f"Baselines-only (B1, B2, B3) noise pilot, B3 sampling tie-break '{a.sample_tiebreak}', seeds 0..99, capped-CPU-seconds grid. "
                        "Noise estimate recorded before freeze; not a result of the claim. M, C1, C2 not run; "
                        "headroom gate and decision rules not computed.",
@@ -131,9 +138,9 @@ def main():
         "records": records,
     }
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(out, indent=1))
+    a.out.write_text(json.dumps(result, indent=1))
     print(f"main pass {t_main:.1f} s; checks all equal: {all(c['equal'] for c in checks)}; wrote {a.out}")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
