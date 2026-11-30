@@ -7,7 +7,7 @@ Subcommands (run in this order):
   primary      section 9 metric for B1, B2, B3, M on the capped-CPU-seconds grid and the
                section 10 decision at the primary budget (requires the headroom record)
   exploratory  section 12: C1, C2 on the CPU-seconds grid; equal-runs grid for all arms
-  replication  [CLOSED-D] second dataset, same pipeline, labelled replication
+  (replication: the SAT 2022 layout differs from 2023; see results/REPLICATION_SAT2022_LAYOUT.md)
 
 The method code in ic046/ is used unchanged with its defaults (sample_tiebreak
 "nmin", no epsilon_target). One pass per (arm, seed) to the largest budget with
@@ -71,8 +71,7 @@ def matrices(dataset: str):
         if dataset == "sat2023":
             tr, ho, _ = data.load_matrices()
         else:
-            import replication_data  # tools/replication_data.py
-            tr, ho = replication_data.load(dataset)
+            raise SystemExit(f"no loader for dataset {dataset!r} (see results/REPLICATION_SAT2022_LAYOUT.md)")
         _MATS[dataset] = (tr, ho)
     return _MATS[dataset]
 

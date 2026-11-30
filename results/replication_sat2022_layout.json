@@ -1,0 +1,71 @@
+{
+ "label": "replication ([CLOSED-D]) layout check; no replication result computed",
+ "url": "https://satcompetition.github.io/2022/downloads/sc2022-detailed-results.zip",
+ "zip_sha256": "d0d3b198b1f8e5c45c4c038ff2c14ac32b239f15fe48cbbd3873ee34f917a2b8",
+ "zip_bytes": 2228514,
+ "zip_members": [
+  "anni-clo-sat.csv",
+  "anni-clo-unsat.csv",
+  "anni-clo.csv",
+  "anni-par-sat.csv",
+  "anni-par-unsat.csv",
+  "anni-par.csv",
+  "anni-seq-sat.csv",
+  "anni-seq-unsat.csv",
+  "anni-seq.csv",
+  "main-clo-sat.csv",
+  "main-clo-unsat.csv",
+  "main-clo.csv",
+  "main-par-sat.csv",
+  "main-par-unsat.csv",
+  "main-par.csv",
+  "main-seq-sat.csv",
+  "main-seq-unsat.csv",
+  "main-seq.csv",
+  "nolimits.csv"
+ ],
+ "main_track_file": "main-seq.csv",
+ "sat2023_expected_files": [
+  "results_main_detailed.csv",
+  "bench_meta.csv"
+ ],
+ "main_seq_columns_non_solver": [
+  "hash",
+  "benchmark",
+  "verified-result",
+  "claimed-result"
+ ],
+ "sat2023_non_solver_columns": [
+  "hash",
+  "vresult"
+ ],
+ "n_instances": 400,
+ "unique_hashes": 400,
+ "n_solver_columns": 50,
+ "sat2023_n_solvers": 42,
+ "solvers_in_common_with_2023": [
+  "Cadical_ESA",
+  "IsaSAT",
+  "Kissat_MAB_ESA",
+  "SeqFROST-ERE-All",
+  "SeqFROST-NoExtend",
+  "hKis-psids",
+  "hKis-unsat"
+ ],
+ "missing_cells": 0,
+ "n_stored_10000": 6572,
+ "max_below_10000": 4998.57,
+ "values_in_[5000,10000)": 0,
+ "bench_meta_present": false,
+ "matches": {
+  "instances_400": true,
+  "hash_column": true,
+  "timeout_5000_and_10000_code": true,
+  "no_missing": true,
+  "file_names": false,
+  "bench_meta_csv": false,
+  "non_solver_columns": false,
+  "solver_count_42": false
+ },
+ "stopped_because": "The layout does not match the 2023 format: the main-track file is main-seq.csv (not results_main_detailed.csv), there is no bench_meta.csv (instance names are in a 'benchmark' column), the non-solver columns are hash, benchmark, verified-result, claimed-result (2023: hash, vresult), and there are 50 solver columns instead of 42. The pre-registered budget grid is written as mu x 42 x {10, ..., 320} with N = 42 candidates, so applying it to 50 candidates needs a rule that PREREG.md does not state. The replication was not run."
+}
