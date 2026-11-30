@@ -32,15 +32,15 @@ def test_captime_above_5000_rejected():
 
 
 def test_streams_identical_across_samplers_and_budget_cap(toy_matrix):
-    a = ReplaySampler(toy_matrix, seed=7, budget=50)
-    b = ReplaySampler(toy_matrix, seed=7, budget=50)
+    a = ReplaySampler(toy_matrix, seed=7, budget=50, budget_unit="runs")
+    b = ReplaySampler(toy_matrix, seed=7, budget=50, budget_unit="runs")
     # Different interleavings; the n-th run of candidate i must see the same instance.
     seq_a = [a.streams.get(2, n) for n in range(10)]
     for i in (0, 1, 3):
         b.streams.get(i, 5)
     seq_b = [b.streams.get(2, n) for n in range(10)]
     assert seq_a == seq_b
-    assert seq_a != [ReplaySampler(toy_matrix, seed=8, budget=1).streams.get(2, n) for n in range(10)]
+    assert seq_a != [ReplaySampler(toy_matrix, seed=8, budget=1, budget_unit="runs").streams.get(2, n) for n in range(10)]
     for _ in range(50):
         a.run(0, 5000)
     assert a.exhausted()

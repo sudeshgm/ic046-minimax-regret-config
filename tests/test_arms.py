@@ -22,20 +22,20 @@ def test_toy_matrix_is_well_posed(toy_matrix):
 def test_large_budget_returns_full_data_solver(toy_matrix, name):
     target = full_data_minimax_solver(toy_matrix)
     for seed in (0, 1):
-        res = arms.ARMS[name](toy_matrix, seed=seed, budget=6000)
+        res = arms.ARMS[name](toy_matrix, seed=seed, budget=6000, budget_unit="runs")
         assert res.choice == target
-        assert res.n_runs <= 6000
+        assert res.n_runs == 6000 or name == "B2"
 
 
 @pytest.mark.parametrize("name", ["B1", "B2", "B3", "M", "C1", "C2"])
-def test_budget_is_a_cap(toy_matrix, name):
+def test_run_budget_is_a_cap(toy_matrix, name):
     for budget in (1, 7, 50):
-        res = arms.ARMS[name](toy_matrix, seed=0, budget=budget)
+        res = arms.ARMS[name](toy_matrix, seed=0, budget=budget, budget_unit="runs")
         assert res.n_runs <= budget
 
 
 def test_m_captimes_and_trace(toy_matrix):
-    res = arms.run_m(toy_matrix, seed=0, budget=500, record_trace=True)
+    res = arms.run_m(toy_matrix, seed=0, budget=500, record_trace=True, budget_unit="runs")
     assert set(res.captimes).issubset(set(arms.CAPTIME_SCHEDULE))
     eps = [e for _, _, e in res.trace]
     assert all(0.0 <= e <= 1.0 for e in eps)
@@ -44,7 +44,7 @@ def test_m_captimes_and_trace(toy_matrix):
 
 def test_runs_at_5000_identify_every_utility(toy_matrix):
     # Runs at 5000 s (B1, B2, B3; M once its captime reaches 5000) point-identify all of U.
-    res = arms.run_m(toy_matrix, seed=0, budget=200, initial_captime=5000.0)
+    res = arms.run_m(toy_matrix, seed=0, budget=200, initial_captime=5000.0, budget_unit="runs")
     assert np.all(res.state.A == res.state.B)
     assert set(res.captimes) == {5000.0}
 

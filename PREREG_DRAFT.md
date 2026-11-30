@@ -3,7 +3,7 @@
 Items marked **[OPEN]** must be resolved, and this file committed as `PREREG.md` on branch `cpu-agent` with its git hash recorded in `PREREG.githash`, before any real result is computed. Items marked **[CLOSED-X]** record the resolution of a former open item; they remain part of the draft and may still be revised before freeze. This file is not frozen. No experimental number appears in this draft.
 
 ## 1. Question and claim under test
-Claim: an anytime, epsilon-certified, COUP-style configuration procedure that shares capped runtime samples across a family U of utilities, and directs sampling at the pair that defines the worst-case regret, reaches lower worst-case (max over U) regret at equal numbers of runs than simple procedures that target the same objective.
+Claim: an anytime, epsilon-certified, COUP-style configuration procedure that shares capped runtime samples across a family U of utilities, and directs sampling at the pair that defines the worst-case regret, reaches lower worst-case (max over U) regret at equal capped CPU-seconds than simple procedures that target the same objective.
 
 The objective (minimise over candidates the maximum over U of regret) is not new (Shang, Shao & Qian, arXiv:2010.08061; the maximin sampling template is Garivier, Kaufmann & Koolen, Maximin-LUCB, arXiv:1602.04676). The contribution under test is the **censored-runtime / captime / anytime-epsilon** version of it for algorithm configuration: samples are runtimes capped at a captime, one capped sample informs every utility in U (exactly or as an interval), and the procedure must choose captimes as well as candidates.
 
@@ -71,9 +71,9 @@ for (q, v) in Q:
     run q at captime k_q on the next instance of q's instance stream; update n_q, A_q, B_q
 output at any time: istar and epsilon_t = MRup_istar  (clipped to [0, 1])
 ```
-M has no stopping rule other than the run budget (an optional stop when epsilon_t <= epsilon_target is allowed in code but not used in the study).
+M has no stopping rule other than the budget (an optional stop when epsilon_t <= epsilon_target is allowed in code but not used in the study).
 
-**Budget unit.** One run = one replayed (candidate, instance, captime) evaluation, counted as 1 regardless of captime. Cumulative capped CPU-seconds (sum of y) is recorded per arm as an exploratory quantity. Under a run-count budget a run at captime < 5000 s carries no more information than one at 5000 s, so M's captime schedule cannot reduce the number of runs needed; it is retained because it is part of the method, and its effect on CPU-seconds is reported as exploratory.
+**Budget unit (primary): capped CPU-seconds.** The cost of a run is its capped sample y (finished: the stored runtime; censored: the captime k); a finished run is never charged 5000 s. An arm with budget B checks before each run and takes the run iff its cumulative cost is < B, even if that run takes the total above B; the last run may therefore exceed B slightly. The actual cumulative CPU-seconds and the number of runs are recorded for every arm. Arms B1-B3 run at 5000 s and pay the full y of every run; M's shorter captimes cost less per run, which is the intended difference under this unit. A run-count budget (each run counted as 1) is supported for the exploratory equal-runs report (section 12) and for tests.
 
 **Instance streams.** For seed s and candidate i, the instance stream is the sequence of uniform draws from {0..199} produced by `numpy.random.default_rng([s, i])`. The n-th run of candidate i uses the n-th element of that stream in every arm, so arms share instance draws per candidate for a given seed (common random numbers). This holds for all arms.
 
@@ -92,7 +92,7 @@ U has m = 10 members, all mapping [0, inf) into [0, 1], non-increasing, with u(t
   Equivalently u_TLL(t) = (u_LL(min(t,5000)) - u_LL(5000)) / (1 - u_LL(5000)). It equals 1 at t = 0, decreases strictly on [0, 5000], equals 0 for t >= 5000, and lies in [0, 1].
 - The capped-scale form of arXiv:2510.14683 (u = 1 below kappa_0, log-linear to 0 at kappa_1) is noted for comparison and not used, to keep every member of U a mixture of step utilities with thresholds <= 5000 s.
 
-## 5. Arms (equal run budgets; the budget is a cap and an arm may stop earlier)
+## 5. Arms (at equal capped CPU-seconds; the budget is checked before each run as in [CLOSED-A], and an arm may stop earlier)
 All arms use delta = 0.05, the bounds of [CLOSED-A] (with m = 1 in rad for the single-utility arms C1, C2), the instance streams of [CLOSED-A], and ties broken by lowest index.
 Same-objective baselines (the GO test is against the best of these):
 - **B1 Uniform**: run candidate (t mod N) at captime 5000 s for t = 0, 1, ...; return argmin_i MRhat_i (plug-in minimax-regret choice; all samples exact).
@@ -118,11 +118,11 @@ On the held-out matrix, compute (a) the max-over-U regret of the best fixed sing
 - Seeds 0..99; identical instance-draw streams across arms for a given seed (per candidate, [CLOSED-A]).
 
 ## 9. Primary metric
-Held-out max-over-U regret of the returned candidate, mean over 100 seeds with its standard error (SE), at each budget of the grid below.
-**[CLOSED-F] Budget grid (total runs):** {420, 840, 1680, 3360, 6720, 13440} = 42 x {10, 20, 40, 80, 160, 320}, log-spaced by factors of 2. **Primary budget: 3360 runs** (80 runs per candidate under uniform allocation). Rationale from scale only: the train matrix has 200 x 42 = 8400 cells; at 3360 runs a uniform allocation sees each candidate on 80 draws (with replacement) out of 200 instances, so sampling noise is still material and allocation can matter, while the smallest budget (10 per candidate) is near the minimum at which a plug-in estimate is meaningful and the largest (13440) exceeds the number of cells.
+Held-out max-over-U regret of the returned candidate, at equal capped CPU-seconds, mean over 100 seeds with its standard error (SE), at each budget of the grid below.
+**[CLOSED-F] Budget grid (capped CPU-seconds).** Rule: mu = mean over the 200 x 42 train cells of the capped sample at captime 5000 s, y = min(runtime, 5000) with a stored 10000 counted as 5000 (code: `ic046/budget.py`, `mean_capped_runtime`, applied to the train split from `ic046.data.load_matrices()`). CPU-seconds grid = mu x 42 x {10, 20, 40, 80, 160, 320}; **primary budget B = mu x 3360**. mu is a data description of the train matrix, not a result of the claim: **mu = 2617.4310278813095 s**, giving the grid {1099321.03171015, 2198642.0634203, 4397284.1268406, 8794568.2536812, 17589136.5073624, 35178273.0147248} s and primary B = 8794568.2536812 s. Rationale from scale only: at budget mu x 42 x r, a uniform allocation at 5000 s takes about r runs per candidate in expectation, so the grid spans about 10 to 320 runs per candidate for B1-B3; at the primary budget that is about 80 draws (with replacement) per candidate out of 200 train instances, where sampling noise is still material and allocation can matter, while the largest budget exceeds the cost of the 8400 train cells. The run-count grid {420, 840, 1680, 3360, 6720, 13440} is kept as an exploratory equal-runs report only (section 12), not part of the decision rule.
 
 ## 10. Decision rules
-Let D = (regret of best same-objective baseline) - (regret of M) at the primary budget, relative cut r = D / (regret of best same-objective baseline).
+All quantities below are evaluated at the primary capped-CPU-seconds budget B (section 9), against the best of B1-B3. Let D = (regret of best same-objective baseline) - (regret of M) at B, relative cut r = D / (regret of best same-objective baseline).
 - **GO**: headroom gate passed AND r >= 0.30 AND D >= 3 x the 100-seed SE of the difference.
 - **KILL**: headroom gate passed AND (r < 0.10 OR D inside noise, i.e. D < 3 x SE).
 - **INCONCLUSIVE**: headroom gate not passed (low headroom), or 0.10 <= r < 0.30 with D >= 3 x SE.
@@ -136,7 +136,7 @@ The earlier log|U| conjecture is withdrawn and replaced by the following worst-c
    Covering the whole U (g = 0) requires captime 5000 s on every run counted, because every truncated log-Laplace member is strictly decreasing up to 5000 s. Then epsilon_t <= R* + epsilon_0 once 8 rad(n) <= epsilon_0, i.e. n >= (32 / epsilon_0^2) ln(2 N m n (n+1) / delta), which holds for n = O(epsilon_0^-2 log(N m / (delta epsilon_0))); the total is N n runs at 5000 s. Relative to one utility (m = 1), the family enters only through the additive ln m inside the logarithm of this union bound.
 
 ## 12. Exploratory (not part of the rule)
-Context arms C1, C2; cumulative capped CPU-seconds per arm; per-family breakdown; other tracks in the zip.
+Context arms C1, C2; an equal-runs report on the run-count grid {420, 840, 1680, 3360, 6720, 13440} (exploratory only, not part of the rule); number of runs per arm at each CPU-seconds budget; per-family breakdown; other tracks in the zip.
 
 ## 13. Compute and reproducibility
 CPU only, replay from a 150 KB matrix; no solver runs, no GPU. Python 3.13, numpy, scipy, pandas (versions pinned in `requirements-lock.txt` on `cpu-agent`). Code: package `ic046/`, tests in `tests/`.

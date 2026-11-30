@@ -18,7 +18,7 @@ def test_rad_formula():
 
 
 def test_bounds_ordering_and_epsilon_definition(toy_matrix):
-    res = arms.run_m(toy_matrix, seed=3, budget=400)
+    res = arms.run_m(toy_matrix, seed=3, budget=400, budget_unit="runs")
     st = res.state
     L, Ub, mu = st.lower(), st.upper(), st.muhat()
     assert np.all(L <= mu + 1e-12) and np.all(mu <= Ub + 1e-12)
@@ -49,7 +49,7 @@ def test_m_epsilon_upper_bounds_true_regret_on_good_event(toy_matrix):
     mu_true = expected_utilities(toy_matrix, FAM)
     R_true = minimax_regret_values(mu_true)
     for seed in range(5):
-        res = arms.run_m(toy_matrix, seed=seed, budget=300)
+        res = arms.run_m(toy_matrix, seed=seed, budget=300, budget_unit="runs")
         st = res.state
         on_E = np.all(st.lower() <= mu_true + 1e-12) and np.all(mu_true <= st.upper() + 1e-12)
         assert on_E          # deterministic for these seeds; checks the construction, not coverage
@@ -63,7 +63,7 @@ def test_worst_case_bound_closed_g(toy_matrix):
     mu_true = expected_utilities(toy_matrix, FAM)
     R_true = minimax_regret_values(mu_true)
     for seed in range(3):
-        res = arms.run_b1(toy_matrix, seed=seed, budget=N * 60)
+        res = arms.run_b1(toy_matrix, seed=seed, budget=N * 60, budget_unit="runs")
         n = 60
         r = float(rad(n, N, len(FAM)))
         assert R_true[res.choice] <= R_true.min() + 4 * r + 1e-12

@@ -40,31 +40,69 @@ class InstanceStreams:
         return int(self._buf[i][n])
 
 
+BUDGET_UNITS = ("cpu_seconds", "runs")
+
+
 @dataclass
 class ReplaySampler:
+    """Replay sampler with a budget in capped CPU-seconds (primary) or in runs.
+
+    A run's cost is its capped sample y (finished: stored runtime; censored: k).
+    Before each run the arm asks `exhausted()`; a run is started iff the consumed
+    amount is below the budget, so the last run may take the total slightly over B.
+
+    Checkpoints (optional, ascending, all <= budget, same unit): when `exhausted()`
+    is called with consumed >= a checkpoint c < budget, `on_checkpoint(c)` is
+    called and sampling continues. Because the arm calls `exhausted()` exactly where
+    it would stop under budget c, the state seen by `on_checkpoint(c)` is the state
+    in which an independent run with budget c would stop.
+    """
+
     runtimes: np.ndarray            # (n_instances, n_candidates) train matrix
     seed: int
-    budget: int                     # cap on total runs
+    budget: float                   # cap on consumed CPU-seconds or runs
+    budget_unit: str = "cpu_seconds"
+    checkpoints: tuple = ()
+    on_checkpoint: object = None    # callable(checkpoint) or None
     n_runs: int = 0
     cpu_seconds: float = 0.0
     counts: np.ndarray = field(init=False)
 
     def __post_init__(self):
+        if self.budget_unit not in BUDGET_UNITS:
+            raise ValueError(f"budget_unit must be one of {BUDGET_UNITS}")
         self.runtimes = np.asarray(self.runtimes, float)
         n_inst, n_cand = self.runtimes.shape
         self.streams = InstanceStreams(n_inst, n_cand, self.seed)
         self.counts = np.zeros(n_cand, dtype=np.int64)
+        cps = sorted(float(c) for c in self.checkpoints)
+        if any(c > self.budget for c in cps):
+            raise ValueError("checkpoints must not exceed the budget")
+        self._pending = [c for c in cps if c < self.budget]
 
     @property
     def n_candidates(self) -> int:
         return self.runtimes.shape[1]
 
+    def consumed(self) -> float:
+        return self.cpu_seconds if self.budget_unit == "cpu_seconds" else float(self.n_runs)
+
+    def _over_budget(self) -> bool:
+        return self.consumed() >= self.budget
+
     def exhausted(self) -> bool:
-        return self.n_runs >= self.budget
+        """True iff no further run may be started under the final budget.
+        Fires pending checkpoints that the consumed amount has reached."""
+        c = self.consumed()
+        while self._pending and c >= self._pending[0]:
+            cp = self._pending.pop(0)
+            if self.on_checkpoint is not None:
+                self.on_checkpoint(cp)
+        return c >= self.budget
 
     def run(self, i: int, k: float) -> tuple[float, bool]:
-        if self.exhausted():
-            raise RuntimeError("run budget exhausted")
+        if self._over_budget():
+            raise RuntimeError("budget exhausted")
         x = self.streams.get(i, int(self.counts[i]))
         y, fin = capped_sample(self.runtimes[x, i], k)
         self.counts[i] += 1
