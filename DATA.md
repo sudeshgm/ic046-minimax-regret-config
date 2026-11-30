@@ -3,7 +3,7 @@
 | Item | Source | Size | Licence | Used for |
 |---|---|---|---|---|
 | SAT Competition 2023 detailed results (per-instance runtimes) | https://satcompetition.github.io/2023/downloads/sc2023-detailed-results.zip (linked from https://satcompetition.github.io/2023/downloads.html as "Detailed Results (per instance runtimes)") | 169,245 B zip (521,549 B unpacked) | **Not stated** (no licence file in the zip, none on the download page, none on the site repository) | Primary dataset (finite candidate set) |
-| Second dataset | **To be named before the pre-registration is frozen** (candidates: detailed results of other SAT Competition years in the same format; ACLib or CPLEX runtime data) | - | - | Replication |
+| Second dataset: SAT Competition 2022 detailed results (not downloaded) | https://satcompetition.github.io/2022/downloads/sc2022-detailed-results.zip (linked from https://satcompetition.github.io/2022/downloads.html as "Detailed Results") | Not stated on the page; 2,228,514 B per HTTP Content-Length | **Not stated** (none on the download page or site repository) | Replication only; layout to be checked against the 2023 format when fetched |
 
 SHA-256 of the zip: `97083bfa320cb980d6943e6d1ae7ae4cd951ea8de5dc38b2598df84a4e3a2bb6`.
 

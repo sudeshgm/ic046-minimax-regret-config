@@ -14,6 +14,8 @@ Keep confidence bounds on the expected utility of every candidate under every u 
 - `PREP_STEPS.md`: ordered run plan and environment pins.
 - `DATA.md`: data needed, size, checksum, licence status.
 - `LAUNCH_PACKET.md`: one-page summary.
+- `ic046/`: replay sampler, utility family, confidence bounds, arms B1, B2, B3, C1, C2, M and the held-out evaluator, implemented from `PREREG_DRAFT.md`.
+- `tests/`: validity checks of `PREREG_DRAFT.md` section 8 (`python3 -m pytest tests/`).
 
 ## Closest prior work
 Shang, Shao & Qian (arXiv:2010.08061); Garivier, Kaufmann & Koolen, Maximin-LUCB (arXiv:1602.04676); Graham et al., Practical, Utilitarian Algorithm Configuration (arXiv:2510.14683); COUP and related (arXiv:2405.18246, 2310.20401, 2205.13028). See `PREREG_DRAFT.md` section 3.
