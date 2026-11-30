@@ -73,8 +73,19 @@ def _run(st: BoundState, sp: ReplaySampler, i: int, k: float) -> bool:
     return True
 
 
-def _mm_quantities(st: BoundState):
-    """istar, cstar, jstar, challenger s and its defining utility c_s ([CLOSED-A])."""
+SAMPLE_TIEBREAKS = ("index", "nmin")
+
+
+def _mm_quantities(st: BoundState, sample_tiebreak: str = "index"):
+    """istar, cstar, jstar, challenger s and its defining utility c_s ([CLOSED-A]).
+
+    sample_tiebreak only affects who is sampled (jstar, s), never istar:
+      "index" (as written): remaining ties -> lowest index;
+      "nmin": remaining ties -> fewest samples st.n, then lowest index.
+    For jstar, candidates j != istar are preferred among the tied max Ub in both rules.
+    """
+    if sample_tiebreak not in SAMPLE_TIEBREAKS:
+        raise ValueError(f"sample_tiebreak must be one of {SAMPLE_TIEBREAKS}")
     MRhat = st.regret_hat().max(axis=1)
     Rup = st.regret_up()
     Rlo = st.regret_lo()
@@ -85,11 +96,21 @@ def _mm_quantities(st: BoundState):
     best = col.max()
     ties = np.flatnonzero(col == best)
     others = ties[ties != istar]
-    jstar = int(others[0]) if others.size else int(ties[0])
+    pool = others if others.size else ties
+    if sample_tiebreak == "index":
+        jstar = int(pool[0])
+    else:
+        jstar = int(min(pool, key=lambda j: (int(st.n[j]), int(j))))
     c = Rup.argmax(axis=1)                     # c_i for every i
     lo_at_c = Rlo[np.arange(st.N), c].astype(float)
     lo_at_c[istar] = np.inf
-    s = _argmin(lo_at_c) if st.N > 1 else istar
+    if st.N <= 1:
+        s = istar
+    elif sample_tiebreak == "index":
+        s = _argmin(lo_at_c)
+    else:
+        s = int(min((i for i in range(st.N) if i != istar),
+                    key=lambda i: (lo_at_c[i], int(st.n[i]), i)))
     return istar, int(cstar), jstar, s, int(c[s])
 
 
@@ -164,16 +185,18 @@ def run_b2(runtimes, seed: int, budget: float, family: Sequence[Utility] | None 
 
 # --------------------------------------------------------------------------- B3
 def run_b3(runtimes, seed: int, budget: float, family: Sequence[Utility] | None = None, delta: float = DELTA,
-           budget_unit: str = "cpu_seconds", checkpoints=()) -> ArmResult:
+           budget_unit: str = "cpu_seconds", checkpoints=(), sample_tiebreak: str = "index") -> ArmResult:
     _, sp, st = _new(runtimes, seed, budget, family, delta, budget_unit=budget_unit, checkpoints=checkpoints)
     snaps: dict = {}
     _attach(sp, snaps, lambda: _mm_quantities(st)[0])
     while not sp.exhausted():
-        istar, _, _, s, _ = _mm_quantities(st)
+        istar, _, _, s, _ = _mm_quantities(st, sample_tiebreak)
         for q in dict.fromkeys([istar, s]):
             _run(st, sp, q, T_MAX)
     istar = _mm_quantities(st)[0]
-    return _finish(ArmResult("B3", istar, sp.n_runs, sp.cpu_seconds, epsilon_of(st, istar)), sp, snaps, checkpoints)
+    res = _finish(ArmResult("B3", istar, sp.n_runs, sp.cpu_seconds, epsilon_of(st, istar)), sp, snaps, checkpoints)
+    res.counts = sp.counts.copy()    # type: ignore[attr-defined]
+    return res
 
 
 # --------------------------------------------------------------------------- M
@@ -188,6 +211,7 @@ def run_m(
     record_trace: bool = False,
     budget_unit: str = "cpu_seconds",
     checkpoints=(),
+    sample_tiebreak: str = "index",
 ) -> ArmResult:
     _, sp, st = _new(runtimes, seed, budget, family, delta, budget_unit=budget_unit, checkpoints=checkpoints)
     snaps: dict = {}
@@ -195,7 +219,7 @@ def run_m(
     cap = _Captimes(st.N, initial_captime)
     trace = []
     while not sp.exhausted():
-        istar, cstar, jstar, s, cs = _mm_quantities(st)
+        istar, cstar, jstar, s, cs = _mm_quantities(st, sample_tiebreak)
         if epsilon_target is not None and st.n.min() >= 1 and epsilon_of(st, istar) <= epsilon_target:
             break
         plan = {}
