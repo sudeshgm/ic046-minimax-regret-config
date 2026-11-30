@@ -119,7 +119,9 @@ def matrices() -> tuple[np.ndarray, np.ndarray]:
 
 
 def cpu_grid(mu: float) -> list[float]:
-    return [mu * N * r for r in RUNS_PER_CANDIDATE]
+    """mu x 14 x {10, ..., 320} = mu x {140, 280, 560, 1120, 2240, 4480} (integer run counts
+    first, so grid[3] is exactly mu x 1120)."""
+    return [mu * (N * r) for r in RUNS_PER_CANDIDATE]
 
 
 # --------------------------------------------------------------------------- split
@@ -227,7 +229,7 @@ def cmd_validity(a):
     grid = cpu_grid(mu)
     B = mu * 1120
     c["mu_s"] = mu; c["cpu_grid_s"] = grid; c["primary_budget_s"] = grid[PRIMARY_INDEX]
-    c["grid_ok"] = grid == [mu * 14 * r for r in (10, 20, 40, 80, 160, 320)] and grid[PRIMARY_INDEX] == B
+    c["grid_ok"] = grid == [mu * (14 * r) for r in (10, 20, 40, 80, 160, 320)] and grid[PRIMARY_INDEX] == B
     c["note"] = "mu, grid and B are data descriptions of the train matrix, not results of the claim"
     c["section6_pass"] = bool(c["zip_sha_ok"] and c["main_sha_ok"] and c["columns_ok"] and c["shape_ok"]
                               and c["unique_hashes"] == 400 and c["missing_cells"] == 0

@@ -34,9 +34,9 @@ def test_split_rule_on_synthetic_hashes(p2):
 
 
 def test_grid_rule(p2):
-    mu = 1234.5
+    mu = 2194.0767905782145
     g = p2.cpu_grid(mu)
-    assert g == [mu * 14 * r for r in (10, 20, 40, 80, 160, 320)]
+    assert g == [mu * k for k in (140, 280, 560, 1120, 2240, 4480)]
     assert g[p2.PRIMARY_INDEX] == mu * 1120
     assert p2.N == 14 and len(p2.SOLVERS) == 14
 
