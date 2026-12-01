@@ -1,0 +1,80 @@
+{
+ "dataset": "aslib-sat11-hand",
+ "per_u_best_fixed_solver": [
+  {
+   "utility": "step_100",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "step_300",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "step_1000",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "step_3000",
+   "best_solver_index": 9,
+   "max_over_U_regret": 0.08108108108108106
+  },
+  {
+   "utility": "step_5000",
+   "best_solver_index": 9,
+   "max_over_U_regret": 0.08108108108108106
+  },
+  {
+   "utility": "tll_30",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "tll_100",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "tll_300",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "tll_1000",
+   "best_solver_index": 8,
+   "max_over_U_regret": 0.0675675675675676
+  },
+  {
+   "utility": "tll_3000",
+   "best_solver_index": 9,
+   "max_over_U_regret": 0.08108108108108106
+  }
+ ],
+ "lowest_max_over_U_regret_among_per_u_best": 0.0675675675675676,
+ "full_data_minimax_solver_index": 1,
+ "full_data_minimax_max_over_U_regret": 0.060810810810810856,
+ "max_over_U_regret_all_candidates": [
+  0.11486486486486491,
+  0.060810810810810856,
+  0.09459459459459463,
+  0.12162162162162166,
+  0.11486486486486486,
+  0.09459459459459457,
+  0.10135135135135134,
+  0.11486486486486486,
+  0.0675675675675676,
+  0.08108108108108106,
+  0.14189189189189189,
+  0.1756756756756757,
+  0.18243243243243246,
+  0.16216216216216223,
+  0.14864864864864868
+ ],
+ "h": 0.006756756756756743,
+ "noise_threshold": 0.0154,
+ "h_within_noise": true,
+ "headroom_gate": "low headroom (INCONCLUSIVE; arm comparison exploratory)",
+ "code_commit": "4ac13b048e4cfca968205604877990d01d580e02"
+}
