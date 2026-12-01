@@ -1,0 +1,133 @@
+{
+ "rule": "eligible iff share of 2000 instance bootstraps of the gate half with h >= 0.0154 is >= 0.5",
+ "datasets": {
+  "sat2023": {
+   "n_gate_instances": 200,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.020000000000000046,
+   "boot_P_h_ge_bar": 0.081,
+   "boot_P_h_eq_0": 0.6905,
+   "eligible": false,
+   "usable": true
+  },
+  "sat2024": {
+   "n_gate_instances": 200,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.0,
+   "boot_P_h_ge_bar": 0.0,
+   "boot_P_h_eq_0": 1.0,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:CSP-2010": {
+   "n_gate_instances": 1012,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.0,
+   "boot_P_h_ge_bar": 0.0,
+   "boot_P_h_eq_0": 1.0,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:GLUHACK-2018": {
+   "n_gate_instances": 176,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.0,
+   "boot_P_h_ge_bar": 0.0045,
+   "boot_P_h_eq_0": 0.975,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT03-16_INDU": {
+   "n_gate_instances": 1000,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.0,
+   "boot_P_h_ge_bar": 0.0,
+   "boot_P_h_eq_0": 0.977,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT11-HAND": {
+   "n_gate_instances": 148,
+   "h_point": 0.020270270270270285,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.02702702702702703,
+   "boot_P_h_ge_bar": 0.1125,
+   "boot_P_h_eq_0": 0.745,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT11-INDU": {
+   "n_gate_instances": 150,
+   "h_point": 0.006666666666666654,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.019999999999999907,
+   "boot_P_h_ge_bar": 0.0585,
+   "boot_P_h_eq_0": 0.7585,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT11-RAND": {
+   "n_gate_instances": 300,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.0,
+   "boot_P_h_ge_bar": 0.0,
+   "boot_P_h_eq_0": 0.9995,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT16-MAIN": {
+   "n_gate_instances": 137,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.011803804405158462,
+   "boot_P_h_ge_bar": 0.0135,
+   "boot_P_h_eq_0": 0.8075,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT18-EXP": {
+   "n_gate_instances": 176,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.015858847874946833,
+   "boot_P_h_ge_bar": 0.0525,
+   "boot_P_h_eq_0": 0.767,
+   "eligible": false,
+   "usable": true
+  },
+  "aslib:SAT20-MAIN": {
+   "n_gate_instances": 200,
+   "h_point": 0.0,
+   "boot_median": 0.0,
+   "boot_q05": 0.0,
+   "boot_q95": 0.004999999999999922,
+   "boot_P_h_ge_bar": 0.0075,
+   "boot_P_h_eq_0": 0.9415,
+   "eligible": false,
+   "usable": true
+  }
+ },
+ "code_commit": "7b80ddde664b2df08f69bf3128db62d28df77554",
+ "eligible": [],
+ "seed_count": {
+  "K": 0,
+  "n": 0
+ },
+ "protocol_outcome": "INCONCLUSIVE (no eligible dataset)"
+}
