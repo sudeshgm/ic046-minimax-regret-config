@@ -1,6 +1,6 @@
 # Protocol 3 section 6 validity checks (ASlib SAT11-HAND)
 
-Outcome: **PASS**. Base commit `ac0834368d594618d74b3c156500b0cd07f6e8d8`; tools/tests modified relative to it: True. Code file SHA-256: `tools/protocol3.py` `c088581f98bf9776bbdbaf12ff445a3003e2ccafe3a2ff3f42305fede6593603`; `tests/test_protocol3.py` `d02b2400446ef236d2c6f16565ba537174dc87827dae7c8a2ef80adca2ad4118`; `tools/run_study.py` `fff3e423011b306b3d59a29b9de701753ea58ad54cb48ca6148b7f7e53772c46`; `tools/protocol2.py` `41ac7cac4eefc09d0715385aecf56fffa57b2b7f623ece8cc7fa38157e74b390`.
+Outcome: **PASS**. Base commit `f05252f4939c93ee6014a6e3eb6cfe170956bcd4`; tools/tests modified relative to it: False. Code file SHA-256: `tools/protocol3.py` `c088581f98bf9776bbdbaf12ff445a3003e2ccafe3a2ff3f42305fede6593603`; `tests/test_protocol3.py` `d02b2400446ef236d2c6f16565ba537174dc87827dae7c8a2ef80adca2ad4118`; `tools/run_study.py` `fff3e423011b306b3d59a29b9de701753ea58ad54cb48ca6148b7f7e53772c46`; `tools/protocol2.py` `41ac7cac4eefc09d0715385aecf56fffa57b2b7f623ece8cc7fa38157e74b390`.
 
 These are data descriptions only. No headroom value, regret, per-utility winner, solver ranking or arm result was computed.
 
@@ -8,6 +8,6 @@ These are data descriptions only. No headroom value, regret, per-utility winner,
 2. ARFF rows 4440; repetitions ['1']; runstatus counts {'ok': 1745, 'timeout': 2695}; duplicate (instance, solver) pairs 0. Matrix 296 x 15; unique instance names: True; solvers equal the section 2 list: True; missing cells 0.
 3. Censoring: 2695 of 4440 cells non-ok (stored as 10000 = right-censored at 5000 s; 0.6070); stored runtime of every non-ok row: [5000.0]; largest uncensored runtime 4995.77 s (< 5000: True); smallest 0.000999 s; negative runtimes 0; instances unsolved by all 15 solvers 77. Stored 10000 censored at every captime and utility 0 under every u: True.
 4. Split `split/protocol3_sat11hand_split.json` reproduces from the section 3 rule (salt `ic046-p3`): True; sizes [148, 148]; disjoint and covering: True. Train / held-out shapes [[148, 15], [148, 15]]; train censored cells 1378.
-5. `ic046/` identical to `b7f1df668d95a7a3129f9f39d8cfbd9d24f9bef4`: True; PREREG.md, PROTOCOL2_PREREG.md, SAT 2023 and Protocol 2 results and splits unchanged: True; test suite: `153 passed in 9.95s`.
+5. `ic046/` identical to `b7f1df668d95a7a3129f9f39d8cfbd9d24f9bef4`: True; PREREG.md, PROTOCOL2_PREREG.md, SAT 2023 and Protocol 2 results and splits unchanged: True; test suite: `153 passed in 9.85s`.
 6. SAT 2023 validity and headroom values reproduced exactly: True; Protocol 2 headroom values reproduced exactly: True.
 7. mu = 3369.316570455406 s (data description); grid = mu x 15 x {10, 20, 40, 80, 160, 320} = 505397.4855683109, 1010794.9711366218, 2021589.9422732436, 4043179.884546487, 8086359.769092974, 16172719.538185949 s; primary B = grid[3] = mu x 1200 = 4043179.884546487 s: True. Equal-runs grid (exploratory): [150, 300, 600, 1200, 2400, 4800] runs.

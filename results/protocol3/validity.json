@@ -102,7 +102,7 @@
   "split/instance_split.json": true,
   "split/protocol2_sat2024_split.json": true
  },
- "pytest": "153 passed in 9.95s",
+ "pytest": "153 passed in 9.85s",
  "pytest_ok": true,
  "sat2023_reproduction_all_equal": true,
  "protocol2_headroom_reproduction_all_equal": true,
@@ -138,13 +138,13 @@
  "grid_ok": true,
  "note": "mu, grid and B are data descriptions of the train matrix, not results of the claim. No headroom value, regret, per-utility winner, solver ranking or arm result was computed.",
  "section6_pass": true,
- "code_commit": "ac0834368d594618d74b3c156500b0cd07f6e8d8",
- "wall_seconds": 10.684182167053223,
+ "code_commit": "f05252f4939c93ee6014a6e3eb6cfe170956bcd4",
+ "wall_seconds": 10.546991109848022,
  "code_files_sha256": {
   "tools/protocol3.py": "c088581f98bf9776bbdbaf12ff445a3003e2ccafe3a2ff3f42305fede6593603",
   "tests/test_protocol3.py": "d02b2400446ef236d2c6f16565ba537174dc87827dae7c8a2ef80adca2ad4118",
   "tools/run_study.py": "fff3e423011b306b3d59a29b9de701753ea58ad54cb48ca6148b7f7e53772c46",
   "tools/protocol2.py": "41ac7cac4eefc09d0715385aecf56fffa57b2b7f623ece8cc7fa38157e74b390"
  },
- "code_tree_dirty": true
+ "code_tree_dirty": false
 }
