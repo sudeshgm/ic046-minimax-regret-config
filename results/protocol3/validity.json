@@ -1,0 +1,150 @@
+{
+ "dataset": "ASlib SAT11-HAND, coseal/aslib_data @ 551b22beef8df17de59286b4822ef720e0aa4d6f",
+ "files": {
+  "algorithm_runs.arff": {
+   "url": "https://raw.githubusercontent.com/coseal/aslib_data/551b22beef8df17de59286b4822ef720e0aa4d6f/SAT11-HAND/algorithm_runs.arff",
+   "sha256": "8bdbd305e8f7c6bb337c546cff67a99a0dcbcae7ed95b2247808e375af1a7f8c",
+   "bytes": 471208,
+   "ok": true
+  },
+  "description.txt": {
+   "url": "https://raw.githubusercontent.com/coseal/aslib_data/551b22beef8df17de59286b4822ef720e0aa4d6f/SAT11-HAND/description.txt",
+   "sha256": "0e23dc6b70a69caac52b4bd1ff4746ea0dae2e9e52068cce70ff79029641a2f1",
+   "bytes": 7208,
+   "ok": true
+  },
+  "readme.txt": {
+   "url": "https://raw.githubusercontent.com/coseal/aslib_data/551b22beef8df17de59286b4822ef720e0aa4d6f/SAT11-HAND/readme.txt",
+   "sha256": "182e2874eac98ff344532306fb5794f96cbfd4a153c1a88127144f9f83bc1b1c",
+   "bytes": 580,
+   "ok": true
+  },
+  "README.md": {
+   "url": "https://raw.githubusercontent.com/coseal/aslib_data/551b22beef8df17de59286b4822ef720e0aa4d6f/README.md",
+   "sha256": "03f1915ebf625383565577a439af6b1f6fe8cd44232bb2deeef669ab063206bf",
+   "bytes": 3035,
+   "ok": true
+  }
+ },
+ "files_ok": true,
+ "description_cutoff_5000": true,
+ "description_solver_order_ok": true,
+ "licence_text_in_README": true,
+ "n_rows": 4440,
+ "repetitions": [
+  "1"
+ ],
+ "runstatus_counts": {
+  "ok": 1745,
+  "timeout": 2695
+ },
+ "n_instances": 296,
+ "unique_instance_names": true,
+ "algorithms": [
+  "CryptoMiniSat_Strange-Night2-st_fixed_",
+  "MPhaseSAT_2011-02-15",
+  "PicoSAT_941",
+  "QuteRSat_2011-05-12_fixed_",
+  "RestartSAT_B95",
+  "SAT07referencesolverminisat_SAT2007",
+  "SAT09referencesolverclasp_1.2.0-SAT09-32",
+  "SApperloT2010_2011-05-15_fixed_",
+  "Sol_2011-04-04",
+  "clasp_2.0-R4092-crafted",
+  "glucose_2",
+  "jMiniSat_2011",
+  "sathys_2011-04-01",
+  "sattime+_2011-03-02",
+  "sattime_2011-03-02"
+ ],
+ "algorithms_ok": true,
+ "duplicate_instance_algorithm_pairs": 0,
+ "shape": [
+  296,
+  15
+ ],
+ "shape_ok": true,
+ "missing_cells": 0,
+ "n_censored_cells": 2695,
+ "censored_fraction": 0.6069819819819819,
+ "max_uncensored_runtime_s": 4995.77,
+ "min_uncensored_runtime_s": 0.000999,
+ "max_uncensored_below_cutoff": true,
+ "non_ok_stored_runtime_values": [
+  5000.0
+ ],
+ "negative_runtimes": 0,
+ "instances_unsolved_by_all": 77,
+ "stored_10000_censored_all_captimes": true,
+ "stored_10000_utility_zero": true,
+ "split_reproduces": true,
+ "split_sizes": [
+  148,
+  148
+ ],
+ "split_disjoint": true,
+ "ic046_identical_to_pin": true,
+ "protected_files_unchanged": {
+  "PREREG.md": true,
+  "PROTOCOL2_PREREG.md": true,
+  "PREREG.githash": true,
+  "PROTOCOL2_PREREG.githash": true,
+  "ic046": true,
+  "results/PRIMARY_SAT2023.md": true,
+  "results/primary_sat2023.json": true,
+  "results/HEADROOM.md": true,
+  "results/headroom.json": true,
+  "results/VALIDITY_SAT2023.md": true,
+  "results/validity_sat2023.json": true,
+  "results/EXPLORATORY_SAT2023.md": true,
+  "results/exploratory_sat2023.json": true,
+  "results/protocol2": true,
+  "split/instance_split.json": true,
+  "split/protocol2_sat2024_split.json": true
+ },
+ "pytest": "153 passed in 9.95s",
+ "pytest_ok": true,
+ "sat2023_reproduction_all_equal": true,
+ "protocol2_headroom_reproduction_all_equal": true,
+ "train_heldout_shapes": [
+  [
+   148,
+   15
+  ],
+  [
+   148,
+   15
+  ]
+ ],
+ "train_censored_cells": 1378,
+ "mu_s": 3369.316570455406,
+ "cpu_grid_s": [
+  505397.4855683109,
+  1010794.9711366218,
+  2021589.9422732436,
+  4043179.884546487,
+  8086359.769092974,
+  16172719.538185949
+ ],
+ "primary_budget_s": 4043179.884546487,
+ "equal_runs_grid": [
+  150,
+  300,
+  600,
+  1200,
+  2400,
+  4800
+ ],
+ "grid_ok": true,
+ "note": "mu, grid and B are data descriptions of the train matrix, not results of the claim. No headroom value, regret, per-utility winner, solver ranking or arm result was computed.",
+ "section6_pass": true,
+ "code_commit": "ac0834368d594618d74b3c156500b0cd07f6e8d8",
+ "wall_seconds": 10.684182167053223,
+ "code_files_sha256": {
+  "tools/protocol3.py": "c088581f98bf9776bbdbaf12ff445a3003e2ccafe3a2ff3f42305fede6593603",
+  "tests/test_protocol3.py": "d02b2400446ef236d2c6f16565ba537174dc87827dae7c8a2ef80adca2ad4118",
+  "tools/run_study.py": "fff3e423011b306b3d59a29b9de701753ea58ad54cb48ca6148b7f7e53772c46",
+  "tools/protocol2.py": "41ac7cac4eefc09d0715385aecf56fffa57b2b7f623ece8cc7fa38157e74b390"
+ },
+ "code_tree_dirty": true
+}
